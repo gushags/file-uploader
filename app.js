@@ -3,7 +3,6 @@
 const express = require('express');
 const path = require('node:path');
 const passport = require('passport');
-// const pgPool = require('./db/pool');
 const flash = require('express-flash');
 const methodOverride = require('method-override');
 const expressSession = require('express-session');
@@ -14,7 +13,7 @@ const { PrismaClient } = require('./generated/prisma');
 require('dotenv').config();
 
 // Need to require the entire Passport config module so app.js knows about it
-// require('./config/passport');
+require('./config/passport');
 
 // Create the Express application
 const app = express();
@@ -60,7 +59,7 @@ app.use(
  * -------------- PASSPORT AUTHENTICATION ----------------
  */
 
-// app.use(passport.initialize());
+app.use(passport.initialize());
 // app.use(passport.session());
 
 /**
@@ -83,7 +82,7 @@ app.use((req, res, next) => {
 const indexRouter = require('./routes/indexRouter');
 
 /**
- * -------------- ROUTES ----------------
+ * ---------- MOUNT MAIN ROUTE ------------
  */
 app.use('/', indexRouter);
 
