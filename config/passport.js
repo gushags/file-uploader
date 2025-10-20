@@ -2,8 +2,7 @@
 
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
-const { PrismaClient } = require('../generated/prisma');
-const prisma = new PrismaClient();
+const prisma = require('./prismaPool');
 const { validatePassword } = require('../validators/userValidators');
 
 passport.use(

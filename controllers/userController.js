@@ -1,7 +1,6 @@
 // controllers/userController.js
 
-const { PrismaClient } = require('./generated/prisma');
-const prisma = new PrismaClient();
+const prisma = require('../config/prismaPool');
 
 async function createUser(req, res) {
   const { username, email, pwd } = req.body;

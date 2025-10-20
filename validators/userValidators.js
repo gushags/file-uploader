@@ -2,7 +2,7 @@
 
 const { body } = require('express-validator');
 const bcrypt = require('bcrypt');
-const prisma = require('../generated/prisma');
+const prisma = require('../config/prismaPool');
 
 const validateNewUser = [
   body('firstname')

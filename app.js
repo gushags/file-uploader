@@ -7,7 +7,8 @@ const flash = require('express-flash');
 const methodOverride = require('method-override');
 const expressSession = require('express-session');
 const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
-const { PrismaClient } = require('./generated/prisma');
+// const { PrismaClient } = require('./generated/prisma');
+const prisma = require('./config/prismaPool');
 
 // Gives us access to variables set in the .env file via `process.env.VARIABLE_NAME` syntax
 require('dotenv').config();
@@ -47,7 +48,7 @@ app.use(
     secret: process.env.SECRET,
     resave: true,
     saveUninitialized: true,
-    store: new PrismaSessionStore(new PrismaClient(), {
+    store: new PrismaSessionStore(prisma, {
       checkPeriod: 2 * 60 * 1000, //ms
       dbRecordIdIsSessionId: true,
       dbRecordIdFunction: undefined,
@@ -68,10 +69,15 @@ app.use(passport.initialize());
 
 app.use(flash());
 
+/**
+ *  ------- DEGUGGING -------------
+ */
 app.use((req, res, next) => {
   console.log(req.session);
   console.log(req.user);
+  // make current user available to all templates
   res.locals.user = req.user;
+  // make flash error available to all templates
   res.locals.errormsg = req.flash('error');
   next();
 });
