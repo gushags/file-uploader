@@ -48,5 +48,11 @@ model File {
   folder      Folder?   @relation(fields: [folderId], references: [id])
   ownerId     Int
   owner       User      @relation(fields: [ownerId], references: [id])
+}
 
+model Session {
+  id          String    @id
+  sid         String    @unique
+  data        String
+  expiresAt   DateTime
 }
