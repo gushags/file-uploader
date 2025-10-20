@@ -37,7 +37,7 @@ app.use(express.static(assetsPath));
 
 /**
  * -------------- SESSION SETUP ----------------
- *  (from prisma-session-stor docs)
+ *  (from prisma-session-store docs)
  */
 
 app.use(
@@ -80,15 +80,12 @@ app.use((req, res, next) => {
 /**
  * -------------- ROUTERS ----------------
  */
-// const indexRouter = require('./routes/indexRouter');
+const indexRouter = require('./routes/indexRouter');
 
 /**
  * -------------- ROUTES ----------------
  */
-// app.use('/', indexRouter);
-app.use('/', (req, res, next) => {
-  res.render('index', { title: 'File Uploader' });
-});
+app.use('/', indexRouter);
 
 // Errorhandling router
 app.use((err, req, res, next) => {
