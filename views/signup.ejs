@@ -11,7 +11,15 @@
     <%- include("partials/errors.ejs") %>
     <h1>Become a member today.</h1>
     <form method="POST" action="/signup">
-      <label for="email">Email (this is your username)</label>
+      <label for="username">Username</label>
+      <input
+        type="text"
+        name="username"
+        id="username"
+        value="<%= data ? data.username : '' %>"
+        required
+      />
+      <label for="email">Email</label>
       <input
         type="email"
         name="email"
@@ -19,7 +27,7 @@
         value="<%= data ? data.email : '' %>"
         required
       />
-      <label for="firstname">First name</label>
+      <label for="name">First Name</label>
       <input
         type="text"
         name="firstname"
@@ -27,7 +35,7 @@
         value="<%= data ? data.firstname : '' %>"
         required
       />
-      <label for="lastname">Last name</label>
+      <label for="name">Last Name</label>
       <input
         type="text"
         name="lastname"
@@ -35,13 +43,13 @@
         value="<%= data ? data.lastname : '' %>"
         required
       />
-      <div>
+      <!-- <div>
         <label for="isadmin">Admin User</label>
         <input type="checkbox" name="isadmin" value="true" <%= data &&
         data.isadmin ? 'checked' : '' %> />
-      </div>
-      <label for="password">Password</label>
-      <input type="password" name="password" id="password" required />
+      </div> -->
+      <label for="pwd">Password</label>
+      <input type="password" name="pwd" id="pwd" required />
       <label for="password-confirm">Confirm password</label>
       <input type="password" name="password-confirm" id="password-confirm" />
       <button type="submit">Submit</button>

@@ -10,34 +10,43 @@ const validateNewUser = [
     .notEmpty()
     .withMessage('First name is required')
     .isAlpha()
-    .withMessage('Only letters are allowed in names'),
+    .withMessage('Only letters are allowed in first names'),
   body('lastname')
     .trim()
     .notEmpty()
     .withMessage('Last name is required')
     .isAlpha()
-    .withMessage('Only letters are allowed in names'),
+    .withMessage('Only letters are allowed in last names'),
+  body('username')
+    .trim()
+    .notEmpty()
+    .custom(async (value) => {
+      const user = await prisma.user.findUnique({ where: { username: value } });
+      if (user) {
+        throw new Error('Username already in use');
+      }
+    }),
   body('email')
     .isEmail()
     .withMessage('Valid email required')
     .custom(async (value) => {
-      const user = await prisma.user.findUnique({ where: { username: value } });
+      const user = await prisma.user.findUnique({ where: { email: value } });
       if (user) {
         throw new Error('E-mail already in use');
       }
     }),
-  body('password')
+  body('pwd')
     .isLength({ min: 5 })
     .withMessage('Password must be at least 5 characters'),
   body('password-confirm')
     .custom((value, { req }) => {
-      return value === req.body.password;
+      return value === req.body.pwd;
     })
     .withMessage('Passwords must match'),
 ];
 
 async function validatePassword(user, password) {
-  return bcrypt.compare(password, user.hashed_pwd);
+  return bcrypt.compare(password, user.pwd);
 }
 
 module.exports = { validateNewUser, validatePassword };
