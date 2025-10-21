@@ -32,7 +32,7 @@ authRouter.get('/logout', (req, res, next) => {
  */
 authRouter.post('/signup', validateNewUser, createUserControl);
 authRouter.post(
-  '/login',
+  '/',
   passport.authenticate('local', {
     successRedirect: '/success',
     failureRedirect: '/',

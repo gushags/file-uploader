@@ -25,7 +25,7 @@ async function createUserControl(req, res, next) {
         pwd: hashedPassword,
       },
     });
-    res.redirect('/login');
+    res.redirect('/');
   } catch (err) {
     console.error(err);
     next(err); // let Express handle error
