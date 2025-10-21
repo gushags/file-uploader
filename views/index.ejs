@@ -11,6 +11,13 @@
     <h1><%= title %></h1>
     <% if (user) { %>
     <p>Welcome <%= user.firstname %></p>
+    <h3>Upload a file</h3>
+    <form action="/upload" enctype="multipart/form-data" method="post">
+      <div class="form-group">
+        <input type="file" class="form-control-file" name="uploaded_file" />
+        <button type="submit">Upload</button>
+      </div>
+    </form>
     <% } else { %> <%- include("partials/flashErrors.ejs") %>
     <h3>Login</h3>
     <form method="POST" action="/login">

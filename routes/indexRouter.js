@@ -1,6 +1,7 @@
 // routes/indexRouter.js
 const { Router } = require('express');
 const authRouter = require('./authRouter');
+const fileRouter = require('./fileRouter');
 
 const indexRouter = new Router();
 
@@ -15,5 +16,6 @@ indexRouter.get('/', (req, res, next) => {
  * ----- Mount Sub-routers --------
  */
 indexRouter.use('/', authRouter);
+indexRouter.use('/', fileRouter);
 
 module.exports = indexRouter;
