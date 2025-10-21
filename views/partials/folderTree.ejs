@@ -1,0 +1,17 @@
+<!-- views/partials/folderTree.ejs -->
+<ul>
+  <% folders.forEach(folder => { %>
+  <li>
+    <strong><%= folder.name %></strong>
+
+    <% if (folder.files && folder.files.length > 0) { %>
+    <ul>
+      <% folder.files.forEach(file => { %>
+      <li><%= file.path %> (<%= file.size %> bytes)</li>
+      <% }) %>
+    </ul>
+    <% } %> <% if (folder.subfolders && folder.subfolders.length > 0) { %> <%-
+    include("folderTree.ejs", { folders: folder.subfolders }) %> <% } %>
+  </li>
+  <% }) %>
+</ul>

@@ -19,13 +19,13 @@
         <button type="submit">Create Folder</button>
       </div>
     </form>
-    <% if (folders) { %>
     <div>
-      <% folders.forEach(folder => { %>
-      <h4><%= folder.name %> --></h4>
-      <% }) %>
+      <% if (folders && folders.length > 0) { %> <%-
+      include("partials/folderTree.ejs", { folders }) %> <% } else { %>
+      <p>No folders yet.</p>
+      <% } %>
     </div>
-    <% } %> <% if (files) { %>
+    <% if (files) { %>
     <ul>
       <% files.forEach(file => { %>
       <li><%= file.ogName %></li>
