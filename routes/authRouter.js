@@ -11,7 +11,6 @@ const authRouter = Router();
  * --------- GET requests ----------
  */
 authRouter.get('/signup', (req, res) => {
-  console.log('This is the signup route');
   res.render('signup', { title: 'Sign Up', data: null });
 });
 

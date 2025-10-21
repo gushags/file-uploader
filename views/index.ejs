@@ -11,6 +11,15 @@
     <h1><%= title %></h1>
     <% if (user) { %>
     <p>Welcome <%= user.firstname %></p>
+    <% if (files) { %>
+    <ul>
+      <% files.forEach(file => { %>
+      <li><%= file.ogName %></li>
+      <li><%= file.size %></li>
+      <li><%= file.path %></li>
+      <% }) %>
+    </ul>
+    <% } %>
     <h3>Upload a file</h3>
     <form action="/upload" enctype="multipart/form-data" method="post">
       <div class="form-group">

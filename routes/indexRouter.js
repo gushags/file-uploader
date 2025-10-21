@@ -2,15 +2,15 @@
 const { Router } = require('express');
 const authRouter = require('./authRouter');
 const fileRouter = require('./fileRouter');
+const prisma = require('../config/prismaPool');
+const { getAllUserFiles } = require('../controllers/indexController');
 
 const indexRouter = new Router();
 
 /**
  * --------- GET routes -----------
  */
-indexRouter.get('/', (req, res, next) => {
-  res.render('index', { title: 'File Uploader' });
-});
+indexRouter.get('/', getAllUserFiles);
 
 /**
  * ----- Mount Sub-routers --------
