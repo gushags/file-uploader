@@ -9,14 +9,29 @@
   </head>
   <body>
     <h1><%= title %></h1>
+    <div><%- include("partials/errors.ejs") %></div>
     <% if (user) { %>
     <p>Welcome <%= user.firstname %></p>
-    <% if (files) { %>
+    <form action="/folder" method="post">
+      <div class="form-group">
+        <label for="folder">Folder name</label>
+        <input type="text" name="folder" required />
+        <button type="submit">Create Folder</button>
+      </div>
+    </form>
+    <% if (folders) { %>
+    <div>
+      <% folders.forEach(folder => { %>
+      <h4><%= folder.name %> --></h4>
+      <% }) %>
+    </div>
+    <% } %> <% if (files) { %>
     <ul>
       <% files.forEach(file => { %>
       <li><%= file.ogName %></li>
       <li><%= file.size %></li>
       <li><%= file.path %></li>
+      <hr />
       <% }) %>
     </ul>
     <% } %>

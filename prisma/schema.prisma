@@ -28,8 +28,8 @@ model User {
 model Folder {
   id          Int       @id @default(autoincrement())
   name        String
-  url         String    @db.VarChar(255)
-  size        Int
+  url         String?    @db.VarChar(255)
+  size        Int?
   files       File[]
   parentId    Int?   // null if it's a root folder
   parent      Folder?   @relation("FolderToSubfolders", fields: [parentId], references: [id])

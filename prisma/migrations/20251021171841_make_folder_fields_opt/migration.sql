@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Folder" ALTER COLUMN "url" DROP NOT NULL,
+ALTER COLUMN "size" DROP NOT NULL;

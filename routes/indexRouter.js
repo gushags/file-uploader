@@ -3,14 +3,21 @@ const { Router } = require('express');
 const authRouter = require('./authRouter');
 const fileRouter = require('./fileRouter');
 const prisma = require('../config/prismaPool');
-const { getAllUserFiles } = require('../controllers/indexController');
+const { getFilesFoldersControl } = require('../controllers/indexController');
+const { createFolderControl } = require('../controllers/folderController');
+const { validateNewFolder } = require('../validators/folderValidator');
 
 const indexRouter = new Router();
 
 /**
  * --------- GET routes -----------
  */
-indexRouter.get('/', getAllUserFiles);
+indexRouter.get('/', getFilesFoldersControl);
+
+/**
+ * --------- POST routes -----------
+ */
+indexRouter.post('/folder', validateNewFolder, createFolderControl);
 
 /**
  * ----- Mount Sub-routers --------
