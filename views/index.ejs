@@ -9,5 +9,18 @@
   </head>
   <body>
     <h1><%= title %></h1>
+    <% if (user) { %>
+    <p>Welcome <%= user.firstname %></p>
+    <% } else { %> <%- include("partials/flashErrors.ejs") %>
+    <h3>Login</h3>
+    <form method="POST" action="/login">
+      <label for="username">Enter username:</label>
+      <input id="username" type="text" name="username" />
+      <label for="password">Enter Password:</label>
+      <input id="password" type="password" name="password" />
+      <button type="submit" value="Submit">Submit</button>
+    </form>
+    <p>Or <a href="/signup">sign up</a>.</p>
+    <% } %>
   </body>
 </html>

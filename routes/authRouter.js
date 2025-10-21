@@ -15,9 +15,6 @@ authRouter.get('/signup', (req, res) => {
   res.render('signup', { title: 'Sign Up', data: null });
 });
 
-authRouter.get('/login', (req, res) => {
-  res.render('login');
-});
 authRouter.get('/success', (req, res) => {
   res.render('success');
 });
@@ -38,7 +35,7 @@ authRouter.post(
   '/login',
   passport.authenticate('local', {
     successRedirect: '/success',
-    failureRedirect: '/login',
+    failureRedirect: '/',
     failureFlash: true,
   })
 );

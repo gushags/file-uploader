@@ -61,7 +61,7 @@ app.use(
  */
 
 app.use(passport.initialize());
-// app.use(passport.session());
+app.use(passport.session());
 
 /**
  * -------------- FLASH SETUP -----------------
@@ -74,9 +74,9 @@ app.use(flash());
  */
 app.use((req, res, next) => {
   console.log(req.session);
-  console.log(req.user);
-  // make current user available to all templates
   res.locals.user = req.user;
+  // make current user available to all templates
+  console.log('User', req.user);
   // make flash error available to all templates
   res.locals.errormsg = req.flash('error');
   next();
