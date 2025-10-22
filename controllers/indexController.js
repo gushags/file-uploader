@@ -47,4 +47,31 @@ async function getFilesFoldersControl(req, res, next) {
   }
 }
 
-module.exports = { getFilesFoldersControl };
+async function displayFilesFromFolderControl(req, res) {
+  const folderId = parseInt(req.params.id);
+  const userId = req.user.id;
+
+  const files = await prisma.file.findMany({
+    where: {
+      folderId: folderId,
+      ownerId: userId,
+    },
+    select: {
+      id: true,
+      ogName: true,
+      size: true,
+      createdAt: true,
+      updatedAt: true,
+      owner: { select: { username: true } },
+    },
+  });
+
+  res.json({
+    files: files.map((f) => ({
+      ...f,
+      ownerName: f.owner.username,
+    })),
+  });
+}
+
+module.exports = { getFilesFoldersControl, displayFilesFromFolderControl };
