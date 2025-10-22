@@ -2,8 +2,12 @@
 <ul>
   <% folders.forEach(folder => { %>
   <li>
-    <span class="folderName" data-folderid="<%= folder.id %>"
-      ><strong><%= folder.name %></strong></span
+    <span
+      class="folderName"
+      data-folderid="<%= folder.id %>"
+      data-parentid="<%= folder.parentId || '' %>"
+    >
+      <strong><%= folder.name %></strong></span
     >
 
     <form class="subfolder" action="/folder/<%= folder.id %>" method="post">
@@ -27,16 +31,7 @@
         <button type="submit">Upload</button>
       </div>
     </form>
-
-    <% if (folder.files && folder.files.length > 0) { %>
-    <ul>
-      <% folder.files.forEach(file => { %>
-      <a href="/<%= file.path %>">
-        <li><%= file.ogName %> (<%= file.size %> bytes)</li>
-      </a>
-      <% }) %>
-    </ul>
-    <% } %> <% if (folder.subfolders && folder.subfolders.length > 0) { %> <%-
+    <% if (folder.subfolders && folder.subfolders.length > 0) { %> <%-
     include("folderTree.ejs", { folders: folder.subfolders }) %> <% } %>
   </li>
   <% }) %>

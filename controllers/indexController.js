@@ -14,24 +14,37 @@ async function getFilesFoldersControl(req, res, next) {
 
     const files = await prisma.file.findMany({
       where: { ownerId: req.user.id },
+      orderBy: { ogName: 'asc' },
     });
 
     const folders = await prisma.folder.findMany({
       where: {
         ownerId: req.user.id,
-        parentId: null,
+        parentId: null, // root folders
       },
+      orderBy: { name: 'asc' }, // sort root folders
       include: {
-        files: true,
+        files: {
+          orderBy: { ogName: 'asc' },
+        },
         subfolders: {
+          orderBy: { name: 'asc' },
           include: {
-            files: true,
+            files: {
+              orderBy: { ogName: 'asc' },
+            },
             subfolders: {
+              orderBy: { name: 'asc' },
               include: {
-                files: true,
+                files: {
+                  orderBy: { ogName: 'asc' },
+                },
                 subfolders: {
+                  orderBy: { name: 'asc' },
                   include: {
-                    files: true,
+                    files: {
+                      orderBy: { ogName: 'asc' },
+                    },
                   },
                 },
               },

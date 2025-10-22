@@ -1,64 +1,46 @@
 // index.js
 
-// make the selected folder active
+// Select all folder elements and file info container
 const folderName = document.querySelectorAll('.folderName');
 const folderArray = Array.from(folderName);
 const fileInfo = document.querySelector('#file-info');
+const newModal = document.querySelector('#new-modal');
 const fileTableBody = document.querySelector('#file-table-body');
 
-folderName.forEach((folder) => {
-  folder.addEventListener('click', async () => {
-    // Remove highlight from all folders
-    folderName.forEach((f) => f.classList.remove('focused'));
-    folder.classList.add('focused');
+// Modal elements
+const newFolder = document.querySelector('#new-folder');
+const deleteFolder = document.querySelector('#delete-folder');
+const renameFolder = document.querySelector('#rename-folder');
+const uploadFile = document.querySelector('#upload-file');
 
-    // Update breadcrumb display
-    fileInfo.dataset.folderid = folder.dataset.folderid;
-    const id = folderArray.indexOf(folder);
-    displayFolderList(id);
-
-    // Dynamically fetch files for this folder
-    const folderId = folder.dataset.folderid;
-    await loadFolderFiles(folderId);
-  });
+// Build a map of folderId -> { name, parentId } for breadcrumb traversal
+const folderMap = {};
+folderArray.forEach((folder) => {
+  folderMap[folder.dataset.folderid] = {
+    name: folder.textContent.trim(),
+    parentId: folder.dataset.parentid || null,
+  };
 });
 
-function displayFolderList(id) {
-  const folderList = [];
-  for (let i = 0; i < id + 1; i++) {
-    folderList.push(folderArray[i].textContent.trim());
-  }
-  fileInfo.textContent = folderList.join(' > ');
-  fileInfo.addEventListener('click', displayMenu);
-}
-
-const displayMenu = () => {
-  console.log('This is the menu displaying');
-};
-
-// Default: auto-select the first folder
-if (folderName.length > 0) folderName[0].click();
-
 /**
- * Dynamically fetch and render the files in the clicked folder
+ * Build breadcrumb string by walking up parent IDs
  */
-async function loadFolderFiles(folderId) {
-  try {
-    // Fetch files for this folder
-    const response = await fetch(`/folder/${folderId}/files`);
-    if (!response.ok) throw new Error('Failed to fetch folder files');
-    const data = await response.json();
+function buildBreadcrumb(folderId) {
+  const path = [];
+  let currentId = folderId;
 
-    // Expecting data = { files: [...], folderName: 'Example' }
-    renderFiles(data.files);
-  } catch (err) {
-    console.error('Error loading folder files:', err);
-    renderFiles([]); // fallback
+  while (currentId) {
+    const folder = folderMap[currentId];
+    if (!folder) break;
+    path.unshift(folder.name); // add to start
+    currentId = folder.parentId || null;
   }
+
+  return path.join(' > ');
 }
 
 /**
- * Renders file list into the file table body dynamically
+ * Renders file list into the table dynamically
  */
 function renderFiles(files) {
   if (!fileTableBody) return;
@@ -85,3 +67,50 @@ function renderFiles(files) {
     fileTableBody.appendChild(row);
   });
 }
+
+/**
+ * Fetch files for a folder dynamically
+ */
+async function loadFolderFiles(folderId) {
+  try {
+    const response = await fetch(`/folder/${folderId}/files`);
+    if (!response.ok) throw new Error('Failed to fetch folder files');
+    const data = await response.json();
+    renderFiles(data.files);
+  } catch (err) {
+    console.error('Error loading folder files:', err);
+    renderFiles([]);
+  }
+}
+
+/**
+ * Folder click handler
+ */
+folderName.forEach((folder) => {
+  folder.addEventListener('click', async () => {
+    // Highlight selected folder
+    folderName.forEach((f) => f.classList.remove('focused'));
+    folder.classList.add('focused');
+
+    const folderId = folder.dataset.folderid;
+
+    // Update breadcrumb
+    fileInfo.dataset.folderid = folderId;
+    fileInfo.textContent = buildBreadcrumb(folderId) + ' > ';
+
+    // Fetch and display files
+    await loadFolderFiles(folderId);
+  });
+});
+
+fileInfo.addEventListener('click', (e) => {
+  const folderId = e.target.dataset.folderid;
+  newFolder.dataset.folderid = folderId;
+  deleteFolder.dataset.folderid = folderId;
+  renameFolder.dataset.folderid = folderId;
+  uploadFile.dataset.folderid = folderId;
+  newModal.showModal();
+});
+
+// Optional: auto-select first folder on page load
+if (folderName.length > 0) folderName[0].click();
