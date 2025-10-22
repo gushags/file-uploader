@@ -17,7 +17,7 @@ indexRouter.get('/', getFilesFoldersControl);
 /**
  * --------- POST routes -----------
  */
-indexRouter.post('/folder', validateNewFolder, createFolderControl);
+indexRouter.post('/folder/:id', validateNewFolder, createFolderControl);
 
 /**
  * ----- Mount Sub-routers --------

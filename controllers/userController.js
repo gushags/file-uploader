@@ -16,13 +16,20 @@ async function createUserControl(req, res, next) {
       });
     }
     const hashedPassword = await bcrypt.hash(pwd, 10);
-    await prisma.user.create({
+    const user = await prisma.user.create({
       data: {
         username: username,
         firstname: firstname,
         lastname: lastname,
         email: email,
         pwd: hashedPassword,
+      },
+    });
+    // create root folder named after username
+    await prisma.folder.create({
+      data: {
+        name: user.username,
+        owner: { connect: { id: user.id } },
       },
     });
     res.redirect('/');

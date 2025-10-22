@@ -3,6 +3,26 @@
   <% folders.forEach(folder => { %>
   <li>
     <strong><%= folder.name %></strong>
+    <form action="/folder/<%= folder.id %>" method="post">
+      <div class="form-group">
+        <label for="folder">Folder name</label>
+        <input type="text" name="folder" required />
+        <button type="submit">Create New Subfolder</button>
+      </div>
+    </form>
+    <form
+      action="/upload/<%= folder.id %>"
+      enctype="multipart/form-data"
+      method="post"
+    >
+      <div class="form-group">
+        <label for="uploaded_file"
+          >Upload file to <%= folder.name %> folder</label
+        >
+        <input type="file" class="form-control-file" name="uploaded_file" />
+        <button type="submit">Upload</button>
+      </div>
+    </form>
 
     <% if (folder.files && folder.files.length > 0) { %>
     <ul>

@@ -73,10 +73,10 @@ app.use(flash());
  *  ------- DEGUGGING -------------
  */
 app.use((req, res, next) => {
-  console.log(req.session);
+  //   console.log(req.session);
   res.locals.user = req.user;
   // make current user available to all templates
-  console.log('User', req.user);
+  //   console.log('User', req.user);
   // make flash error available to all templates
   res.locals.errormsg = req.flash('error');
   next();

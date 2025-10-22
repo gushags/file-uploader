@@ -5,13 +5,44 @@ const { validationResult } = require('express-validator');
 
 async function createFolderControl(req, res, next) {
   const { folder } = req.body;
+  const { id } = req.params;
   const user = req.user;
   try {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       const folders = await prisma.folder.findMany({
-        where: { ownerId: user.id },
+        where: {
+          ownerId: req.user.id,
+          parentId: null, // only top-level folders
+        },
+        include: {
+          files: {
+            where: { ownerId: req.user.id },
+          },
+          subfolders: {
+            include: {
+              files: {
+                where: { ownerId: req.user.id },
+              },
+              subfolders: {
+                include: {
+                  files: {
+                    where: { ownerId: req.user.id },
+                  },
+                  subfolders: {
+                    include: {
+                      files: {
+                        where: { ownerId: req.user.id },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
       });
+
       const files = await prisma.file.findMany({
         where: { ownerId: user.id },
       });
@@ -26,6 +57,7 @@ async function createFolderControl(req, res, next) {
     await prisma.folder.create({
       data: {
         name: folder,
+        parent: { connect: { id: parseInt(id) } },
         owner: { connect: { id: user.id } },
       },
     });

@@ -12,20 +12,14 @@
     <div><%- include("partials/errors.ejs") %></div>
     <% if (user) { %>
     <p>Welcome <%= user.firstname %></p>
-    <form action="/folder" method="post">
-      <div class="form-group">
-        <label for="folder">Folder name</label>
-        <input type="text" name="folder" required />
-        <button type="submit">Create Folder</button>
-      </div>
-    </form>
+
     <div>
       <% if (folders && folders.length > 0) { %> <%-
       include("partials/folderTree.ejs", { folders }) %> <% } else { %>
       <p>No folders yet.</p>
       <% } %>
     </div>
-    <% if (files) { %>
+    <!-- <% if (files) { %>
     <ul>
       <% files.forEach(file => { %>
       <li><%= file.ogName %></li>
@@ -34,14 +28,7 @@
       <hr />
       <% }) %>
     </ul>
-    <% } %>
-    <h3>Upload a file</h3>
-    <form action="/upload" enctype="multipart/form-data" method="post">
-      <div class="form-group">
-        <input type="file" class="form-control-file" name="uploaded_file" />
-        <button type="submit">Upload</button>
-      </div>
-    </form>
+    <% } %>  -->
     <% } else { %> <%- include("partials/flashErrors.ejs") %>
     <h3>Login</h3>
     <form method="POST" action="/">
