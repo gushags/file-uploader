@@ -2,33 +2,44 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= title %></title>
-  </head>
+  <%- include("head.ejs") %>
   <body>
     <h1><%= title %></h1>
     <div><%- include("partials/errors.ejs") %></div>
     <% if (user) { %>
     <p>Welcome <%= user.firstname %></p>
-
-    <div>
-      <% if (folders && folders.length > 0) { %> <%-
-      include("partials/folderTree.ejs", { folders }) %> <% } else { %>
-      <p>No folders yet.</p>
-      <% } %>
+    <a href="/logout">Logout</a>
+    <div class="container">
+      <section id="folder-tree">
+        <div>
+          <% if (folders && folders.length > 0) { %> <%-
+          include("partials/folderTree.ejs", { folders }) %> <% } else { %>
+          <p>No folders yet.</p>
+          <% } %>
+        </div>
+        <% } else { %> <%- include("partials/flashErrors.ejs") %>
+        <h3>Login</h3>
+        <form method="POST" action="/">
+          <label for="username">Enter username:</label>
+          <input id="username" type="text" name="username" />
+          <label for="password">Enter Password:</label>
+          <input id="password" type="password" name="password" />
+          <button type="submit" value="Submit">Submit</button>
+        </form>
+        <p>Or <a href="/signup">sign up</a>.</p>
+        <% } %>
+      </section>
+      <section id="info">
+        <div id="file-info"></div>
+        <table>
+          Table of files
+        </table>
+      </section>
     </div>
-    <% } else { %> <%- include("partials/flashErrors.ejs") %>
-    <h3>Login</h3>
-    <form method="POST" action="/">
-      <label for="username">Enter username:</label>
-      <input id="username" type="text" name="username" />
-      <label for="password">Enter Password:</label>
-      <input id="password" type="password" name="password" />
-      <button type="submit" value="Submit">Submit</button>
-    </form>
-    <p>Or <a href="/signup">sign up</a>.</p>
-    <% } %>
+    <dialog>
+      <p>New folder</p>
+      <p>Upload file</p>
+    </dialog>
+    <script src="index.js"></script>
   </body>
 </html>

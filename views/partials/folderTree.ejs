@@ -2,8 +2,11 @@
 <ul>
   <% folders.forEach(folder => { %>
   <li>
-    <strong><%= folder.name %></strong>
-    <form action="/folder/<%= folder.id %>" method="post">
+    <span class="folderName" data-folderid="<%= folder.id %>"
+      ><strong><%= folder.name %></strong></span
+    >
+
+    <form class="subfolder" action="/folder/<%= folder.id %>" method="post">
       <div class="form-group">
         <label for="folder">Folder name</label>
         <input type="text" name="folder" required />
@@ -11,6 +14,7 @@
       </div>
     </form>
     <form
+      class="newFiles hidden"
       action="/upload/<%= folder.id %>"
       enctype="multipart/form-data"
       method="post"

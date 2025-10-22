@@ -1,0 +1,40 @@
+/* style.css */
+
+@import url('./css-reset-josh.css');
+
+.link-btn {
+  background: none;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  display: inline;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+.folder {
+  display: flex;
+}
+
+.focused {
+  color: red;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+}
+
+#folder-tree {
+  background-color: aqua;
+}
+
+#info {
+  background-color: coral;
+}

@@ -28,7 +28,7 @@ async function createUserControl(req, res, next) {
     // create root folder named after username
     await prisma.folder.create({
       data: {
-        name: user.username,
+        name: 'My Files',
         owner: { connect: { id: user.id } },
       },
     });
