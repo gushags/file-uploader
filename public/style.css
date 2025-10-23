@@ -23,7 +23,8 @@
 }
 
 .focused {
-  color: red;
+  font-weight: 700;
+  background-color: pink;
 }
 
 .container {
@@ -37,4 +38,57 @@
 
 #info {
   background-color: coral;
+}
+
+/* table style */
+table {
+  border-collapse: collapse;
+
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+th {
+  text-align: left;
+}
+
+tr {
+  border-bottom: 1px solid black;
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 5px;
+}
+
+li {
+  padding-left: 0;
+  margin-left: 10px;
+  padding-top: 4px;
+}
+
+ul > li > span {
+  padding: 4px 10px;
+  margin: 5px 0;
+  border-radius: 10px;
+}
+
+ul > li > span:hover {
+  cursor: pointer;
+  background-color: lightgray;
+}
+ul > li > span.focused:hover {
+  cursor: pointer;
+  background-color: pink;
+}
+
+ul > li > span::before {
+  content: '';
+  display: inline-flex;
+  background-image: url('img/folderIcon.svg');
+  background-size: 15px 15px;
+  height: 15px;
+  width: 15px;
+  padding: 2px;
+  margin-right: 4px;
 }

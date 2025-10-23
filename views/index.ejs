@@ -53,7 +53,20 @@
     </dialog>
     <dialog id="delete-folder-modal">Delete folder</dialog>
     <dialog id="rename-folder-modal">Rename folder</dialog>
-    <dialog id="upload-file-modal">Upload File</dialog>
+    <dialog id="upload-file-modal">
+      <form
+        id="upload-file-form"
+        action="/upload"
+        enctype="multipart/form-data"
+        method="post"
+      >
+        <div class="form-group">
+          <label for="uploaded_file">Upload File</label>
+          <input type="file" class="form-control-file" name="uploaded_file" />
+          <button type="submit">Upload</button>
+        </div>
+      </form>
+    </dialog>
     <script src="index.js"></script>
   </body>
 </html>

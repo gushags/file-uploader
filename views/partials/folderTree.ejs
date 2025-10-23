@@ -7,30 +7,8 @@
       data-folderid="<%= folder.id %>"
       data-parentid="<%= folder.parentId || '' %>"
     >
-      <strong><%= folder.name %></strong></span
+      <%= folder.name %></span
     >
-
-    <form class="subfolder" action="/folder/<%= folder.id %>" method="post">
-      <div class="form-group">
-        <label for="folder">Folder name</label>
-        <input type="text" name="folder" required />
-        <button type="submit">Create New Subfolder</button>
-      </div>
-    </form>
-    <form
-      class="newFiles"
-      action="/upload/<%= folder.id %>"
-      enctype="multipart/form-data"
-      method="post"
-    >
-      <div class="form-group">
-        <label for="uploaded_file"
-          >Upload file to <%= folder.name %> folder</label
-        >
-        <input type="file" class="form-control-file" name="uploaded_file" />
-        <button type="submit">Upload</button>
-      </div>
-    </form>
     <% if (folder.subfolders && folder.subfolders.length > 0) { %> <%-
     include("folderTree.ejs", { folders: folder.subfolders }) %> <% } %>
   </li>
