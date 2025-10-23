@@ -28,15 +28,16 @@ model User {
 model Folder {
   id          Int       @id @default(autoincrement())
   name        String
-  url         String?    @db.VarChar(255)
+  url         String?   @db.VarChar(255)
   size        Int?
-  files       File[]
-  parentId    Int?   // null if it's a root folder
-  parent      Folder?   @relation("FolderToSubfolders", fields: [parentId], references: [id])
+  parentId    Int?
+  parent      Folder?   @relation("FolderToSubfolders", fields: [parentId], references: [id], onDelete: Cascade)
   subfolders  Folder[]  @relation("FolderToSubfolders")
+  files       File[]   // back-relation; cascade is defined on File.folder
   ownerId     Int
   owner       User      @relation(fields: [ownerId], references: [id])
 }
+
 
 model File {
   id          Int       @id @default(autoincrement())
@@ -48,9 +49,9 @@ model File {
   size        Int
   uploadTime  Int?
   folderId    Int?
-  folder      Folder?   @relation(fields: [folderId], references: [id])
+  folder      Folder?   @relation(fields: [folderId], references: [id], onDelete: Cascade)
   ownerId     Int
-  owner       User      @relation(fields: [ownerId], references: [id])
+  owner       User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 }
 
 model Session {

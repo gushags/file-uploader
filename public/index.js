@@ -140,7 +140,7 @@ fileInfo.addEventListener('click', (e) => {
   newFolderForm.action = `/folder/${folderId}`;
   renameFolderForm.action = `/update/${folderId}`;
   uploadFileForm.action = `/upload/${folderId}`;
-  deleteFolderForm.action = `/delete/folder/${folderId}`;
+  deleteFolderForm.action = `/delete/folder/${folderId}?_method=DELETE`;
 
   // might be unnecessary
   newFolderModal.dataset.folderid = folderId;

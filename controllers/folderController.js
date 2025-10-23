@@ -81,6 +81,8 @@ async function updateFolderControl(req, res) {
 async function deleteFolderControl(req, res) {
   const { id } = req.params;
   console.log(id);
+  await prisma.folder.delete({ where: { id: parseInt(id) } });
+  res.redirect('/');
 }
 
 module.exports = {
