@@ -12,6 +12,11 @@ const newFolder = document.querySelector('#new-folder');
 const deleteFolder = document.querySelector('#delete-folder');
 const renameFolder = document.querySelector('#rename-folder');
 const uploadFile = document.querySelector('#upload-file');
+const newFolderModal = document.querySelector('#new-folder-modal');
+const deleteFolderModal = document.querySelector('#delete-folder-modal');
+const renameFolderModal = document.querySelector('#rename-folder-modal');
+const uploadFileModal = document.querySelector('#upload-file-modal');
+const newFolderForm = document.querySelector('#new-folder-form');
 
 // Build a map of folderId -> { name, parentId } for breadcrumb traversal
 const folderMap = {};
@@ -105,11 +110,26 @@ folderName.forEach((folder) => {
 
 fileInfo.addEventListener('click', (e) => {
   const folderId = e.target.dataset.folderid;
-  newFolder.dataset.folderid = folderId;
-  deleteFolder.dataset.folderid = folderId;
-  renameFolder.dataset.folderid = folderId;
-  uploadFile.dataset.folderid = folderId;
+  newFolderModal.dataset.folderid = folderId;
+  newFolderForm.action = `/folder/${folderId}`;
+  deleteFolderModal.dataset.folderid = folderId;
+  renameFolderModal.dataset.folderid = folderId;
+  uploadFileModal.dataset.folderid = folderId;
   newModal.showModal();
+});
+
+newFolder.addEventListener('click', () => {
+  newModal.close();
+  newFolderModal.showModal();
+});
+deleteFolder.addEventListener('click', () => {
+  deleteFolderModal.showModal();
+});
+renameFolder.addEventListener('click', () => {
+  renameFolderModal.showModal();
+});
+uploadFile.addEventListener('click', () => {
+  uploadFileModal.showModal();
 });
 
 // Optional: auto-select first folder on page load

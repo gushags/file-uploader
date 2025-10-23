@@ -35,11 +35,25 @@
       </section>
     </div>
     <dialog id="new-modal">
-      <p id="new-folder">New folder</p>
-      <p id="delete-folder">Delete folder</p>
-      <p id="rename-folder">Rename folder</p>
-      <p id="upload-file">Upload file</p>
+      <p id="new-folder">New Folder</p>
+      <p id="delete-folder">Delete Folder</p>
+      <p id="rename-folder">Rename Folder</p>
+      <p id="upload-file">Upload File</p>
+      <hr />
+      <p class="close">Close</p>
     </dialog>
+    <dialog id="new-folder-modal">
+      <form id="new-folder-form" action="/folder/" method="post">
+        <div class="form-group">
+          <label for="folder">Create New Folder</label>
+          <input type="text" name="folder" required />
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-folder-modal">Delete folder</dialog>
+    <dialog id="rename-folder-modal">Rename folder</dialog>
+    <dialog id="upload-file-modal">Upload File</dialog>
     <script src="index.js"></script>
   </body>
 </html>
