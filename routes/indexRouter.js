@@ -10,6 +10,7 @@ const {
 const {
   createFolderControl,
   updateFolderControl,
+  deleteFolderControl,
 } = require('../controllers/folderController');
 const { validateNewFolder } = require('../validators/folderValidator');
 
@@ -26,6 +27,11 @@ indexRouter.get('/folder/:id/files', displayFilesFromFolderControl);
  */
 indexRouter.post('/folder/:id', validateNewFolder, createFolderControl);
 indexRouter.post('/update/:id', validateNewFolder, updateFolderControl);
+
+/**
+ * ------- DELETE routes -------
+ */
+indexRouter.delete('/delete/folder/:id', deleteFolderControl);
 
 /**
  * ----- Mount Sub-routers --------

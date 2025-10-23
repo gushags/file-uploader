@@ -19,7 +19,9 @@ const uploadFileModal = document.querySelector('#upload-file-modal');
 const newFolderForm = document.querySelector('#new-folder-form');
 const renameFolderForm = document.querySelector('#rename-folder-form');
 const uploadFileForm = document.querySelector('#upload-file-form');
+const deleteFolderForm = document.querySelector('#delete-folder-form');
 const renameFolderInput = document.querySelector('#rename-folder-input');
+const deleteWarning = document.querySelector('#delete-warning');
 
 // Build a map of folderId -> { name, parentId } for breadcrumb traversal
 const folderMap = {};
@@ -101,8 +103,13 @@ folderName.forEach((folder) => {
     folder.classList.add('focused');
 
     const folderId = folder.dataset.folderid;
-    renameFolderInput.value = e.target.textContent.trim();
 
+    // Prep rename folder modal for rename action
+    const currentFileName = e.target.textContent.trim();
+    renameFolderInput.value = currentFileName;
+
+    // Prep delete folder modal
+    deleteWarning.textContent = `WARNING! Deleting the "${currentFileName}" folder will also delete its subfolders and all files in those folders. This cannot be undone.`;
     // Update breadcrumb
     fileInfo.dataset.folderid = folderId;
     fileInfo.textContent = buildBreadcrumb(folderId) + ' > ';
@@ -112,13 +119,28 @@ folderName.forEach((folder) => {
   });
 });
 
+// need constant function to remove delete option with
+// root file (My Files)
+const openDeleteFolderModal = () => {
+  newModal.close();
+  deleteFolderModal.showModal();
+};
+
 fileInfo.addEventListener('click', (e) => {
   const folderId = e.target.dataset.folderid;
+  // if folder is root folder, disable delete option
+  if (folderId == 1) {
+    deleteFolder.classList.add('disable');
+    deleteFolder.removeEventListener('click', openDeleteFolderModal);
+  } else {
+    deleteFolder.classList.remove('disable');
+  }
 
   // change form action to use folderId
   newFolderForm.action = `/folder/${folderId}`;
   renameFolderForm.action = `/update/${folderId}`;
   uploadFileForm.action = `/upload/${folderId}`;
+  deleteFolderForm.action = `/delete/folder/${folderId}`;
 
   // might be unnecessary
   newFolderModal.dataset.folderid = folderId;
@@ -132,10 +154,7 @@ newFolder.addEventListener('click', () => {
   newModal.close();
   newFolderModal.showModal();
 });
-deleteFolder.addEventListener('click', () => {
-  newModal.close();
-  deleteFolderModal.showModal();
-});
+deleteFolder.addEventListener('click', openDeleteFolderModal);
 renameFolder.addEventListener('click', () => {
   newModal.close();
   renameFolderModal.showModal();

@@ -78,4 +78,13 @@ async function updateFolderControl(req, res) {
   res.redirect('/');
 }
 
-module.exports = { createFolderControl, updateFolderControl };
+async function deleteFolderControl(req, res) {
+  const { id } = req.params;
+  console.log(id);
+}
+
+module.exports = {
+  createFolderControl,
+  updateFolderControl,
+  deleteFolderControl,
+};
