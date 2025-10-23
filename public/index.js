@@ -17,7 +17,9 @@ const deleteFolderModal = document.querySelector('#delete-folder-modal');
 const renameFolderModal = document.querySelector('#rename-folder-modal');
 const uploadFileModal = document.querySelector('#upload-file-modal');
 const newFolderForm = document.querySelector('#new-folder-form');
+const renameFolderForm = document.querySelector('#rename-folder-form');
 const uploadFileForm = document.querySelector('#upload-file-form');
+const renameFolderInput = document.querySelector('#rename-folder-input');
 
 // Build a map of folderId -> { name, parentId } for breadcrumb traversal
 const folderMap = {};
@@ -93,12 +95,13 @@ async function loadFolderFiles(folderId) {
  * Folder click handler
  */
 folderName.forEach((folder) => {
-  folder.addEventListener('click', async () => {
+  folder.addEventListener('click', async (e) => {
     // Highlight selected folder
     folderName.forEach((f) => f.classList.remove('focused'));
     folder.classList.add('focused');
 
     const folderId = folder.dataset.folderid;
+    renameFolderInput.value = e.target.textContent.trim();
 
     // Update breadcrumb
     fileInfo.dataset.folderid = folderId;
@@ -114,6 +117,7 @@ fileInfo.addEventListener('click', (e) => {
 
   // change form action to use folderId
   newFolderForm.action = `/folder/${folderId}`;
+  renameFolderForm.action = `/update/${folderId}`;
   uploadFileForm.action = `/upload/${folderId}`;
 
   // might be unnecessary

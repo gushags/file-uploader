@@ -68,4 +68,14 @@ async function createFolderControl(req, res, next) {
   }
 }
 
-module.exports = { createFolderControl };
+async function updateFolderControl(req, res) {
+  const { folderName } = req.body;
+  const { id } = req.params;
+  await prisma.folder.update({
+    where: { id: parseInt(id) },
+    data: { name: folderName },
+  });
+  res.redirect('/');
+}
+
+module.exports = { createFolderControl, updateFolderControl };

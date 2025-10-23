@@ -52,7 +52,15 @@
       </form>
     </dialog>
     <dialog id="delete-folder-modal">Delete folder</dialog>
-    <dialog id="rename-folder-modal">Rename folder</dialog>
+    <dialog id="rename-folder-modal">
+      <form id="rename-folder-form" action="/folder/" method="post">
+        <div class="form-group">
+          <label for="rename-folder-input">Rename Folder</label>
+          <input id="rename-folder-input" type="text" name="folderName" />
+          <button type="submit">Update</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="upload-file-modal">
       <form
         id="upload-file-form"

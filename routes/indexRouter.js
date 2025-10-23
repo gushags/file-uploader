@@ -7,7 +7,10 @@ const {
   getFilesFoldersControl,
   displayFilesFromFolderControl,
 } = require('../controllers/indexController');
-const { createFolderControl } = require('../controllers/folderController');
+const {
+  createFolderControl,
+  updateFolderControl,
+} = require('../controllers/folderController');
 const { validateNewFolder } = require('../validators/folderValidator');
 
 const indexRouter = new Router();
@@ -22,6 +25,7 @@ indexRouter.get('/folder/:id/files', displayFilesFromFolderControl);
  * --------- POST routes -----------
  */
 indexRouter.post('/folder/:id', validateNewFolder, createFolderControl);
+indexRouter.post('/update/:id', validateNewFolder, updateFolderControl);
 
 /**
  * ----- Mount Sub-routers --------
