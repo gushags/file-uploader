@@ -20,4 +20,20 @@ async function createFileControl(req, res) {
   res.redirect('/');
 }
 
-module.exports = { createFileControl };
+async function updateFileControl(req, res) {
+  const { fileName } = req.body;
+  const { id } = req.params;
+  await prisma.file.update({
+    where: { id: parseInt(id) },
+    data: { ogName: fileName },
+  });
+  res.redirect('/');
+}
+
+async function deleteFileControl(req, res) {
+  const { id } = req.params;
+  await prisma.file.delete({ where: { id: parseInt(id) } });
+  res.redirect('/');
+}
+
+module.exports = { createFileControl, updateFileControl, deleteFileControl };

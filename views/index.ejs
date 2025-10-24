@@ -31,13 +31,14 @@
       </section>
       <section id="info">
         <div id="file-info"></div>
-        <%- include("partials/fileList.ejs") %>
+        <% if (folders && folders.length > 0) { %>
+        <%-include("partials/fileList.ejs") %> <% } %>
       </section>
     </div>
     <dialog id="new-modal">
       <p id="new-folder">New Folder</p>
-      <p id="delete-folder">Delete Folder</p>
       <p id="rename-folder">Rename Folder</p>
+      <p id="delete-folder">Delete Folder</p>
       <p id="upload-file">Upload File</p>
       <hr />
       <p class="close">Close</p>
@@ -45,8 +46,9 @@
     <dialog id="new-folder-modal">
       <form id="new-folder-form" action="/folder/" method="post">
         <div class="form-group">
-          <label for="folder">Create New Folder</label>
-          <input type="text" name="folder" required />
+          <label for="newFolder">Create New Folder</label>
+          <input id="newFolder" type="text" name="folder" required />
+          <button type="button" class="close">Cancel</button>
           <button type="submit">Submit</button>
         </div>
       </form>
@@ -54,6 +56,7 @@
     <dialog id="delete-folder-modal">
       <form id="delete-folder-form" method="POST" action="/delete/folder/">
         <p id="delete-warning"></p>
+        <button type="button" class="close">Cancel</button>
         <button type="submit">Delete Anyway</button>
       </form>
     </dialog>
@@ -62,6 +65,7 @@
         <div class="form-group">
           <label for="rename-folder-input">Rename Folder</label>
           <input id="rename-folder-input" type="text" name="folderName" />
+          <button type="button" class="close">Cancel</button>
           <button type="submit">Update</button>
         </div>
       </form>
@@ -75,8 +79,37 @@
       >
         <div class="form-group">
           <label for="uploaded_file">Upload File</label>
-          <input type="file" class="form-control-file" name="uploaded_file" />
+          <input
+            id="uploaded_file"
+            type="file"
+            class="form-control-file"
+            name="uploaded_file"
+          />
+          <button type="button" class="close">Cancel</button>
           <button type="submit">Upload</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="file-modal">
+      <p id="rename-file">Rename file</p>
+      <p id="delete-file">Delete file</p>
+      <hr />
+      <p class="close">Close</p>
+    </dialog>
+    <dialog id="delete-file-modal">
+      <form id="delete-file-form" method="POST" action="/delete/file/">
+        <p id="file-delete-warning"></p>
+        <button type="button" class="close">Cancel</button>
+        <button type="submit">Delete Anyway</button>
+      </form>
+    </dialog>
+    <dialog id="rename-file-modal">
+      <form id="rename-file-form" action="/file/" method="post">
+        <div class="form-group">
+          <label for="rename-file-input">Rename File</label>
+          <input id="rename-file-input" type="text" name="fileName" />
+          <button type="button" class="close">Cancel</button>
+          <button type="submit">Update</button>
         </div>
       </form>
     </dialog>

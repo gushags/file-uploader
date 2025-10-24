@@ -118,3 +118,8 @@ ul > li > span::before {
   cursor: pointer;
   color: red;
 }
+
+#file-modal > p:hover,
+#new-modal > p:hover {
+  cursor: pointer;
+}

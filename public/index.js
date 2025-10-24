@@ -22,6 +22,17 @@ const uploadFileForm = document.querySelector('#upload-file-form');
 const deleteFolderForm = document.querySelector('#delete-folder-form');
 const renameFolderInput = document.querySelector('#rename-folder-input');
 const deleteWarning = document.querySelector('#delete-warning');
+const tableBody = document.getElementById('file-table-body');
+const fileModal = document.querySelector('#file-modal');
+const renameFile = document.querySelector('#rename-file');
+const deleteFile = document.querySelector('#delete-file');
+const deleteFileModal = document.querySelector('#delete-file-modal');
+const renameFileModal = document.querySelector('#rename-file-modal');
+const deleteFileForm = document.querySelector('#delete-file-form');
+const renameFileForm = document.querySelector('#rename-file-form');
+const fileDeleteWarning = document.querySelector('#file-delete-warning');
+const renameFileInput = document.querySelector('#rename-file-input');
+const close = document.querySelectorAll('.close');
 
 // Build a map of folderId -> { name, parentId } for breadcrumb traversal
 const folderMap = {};
@@ -73,7 +84,9 @@ function renderFiles(files) {
       <td>${file.ownerName || ''}</td>
       <td>${new Date(file.updatedAt || file.createdAt).toLocaleString()}</td>
       <td>${file.size} bytes</td>
-      <td data-fileid='${file.id}' class='update-file'></td>
+      <td data-fileid='${file.id}' data-ogname='${
+      file.ogName
+    }' class='update-file'></td>
     `;
     fileTableBody.appendChild(row);
   });
@@ -120,23 +133,16 @@ folderName.forEach((folder) => {
   });
 });
 
-const tableBody = document.getElementById('file-table-body');
-tableBody.addEventListener('click', (e) => {
-  // check if the clicked element has the correct class
-  if (e.target.classList.contains('update-file')) {
-    console.log(e.target.dataset);
-    const fileId = e.target.dataset.fileid;
-    console.log('Clicked file ID:', fileId);
-  }
-});
-
 // need constant function to remove delete option with
-// root file (My Files)
+// root file (My Files) or else removeEventListener
+// does not work
 const openDeleteFolderModal = () => {
   newModal.close();
   deleteFolderModal.showModal();
 };
 
+// Open the 'new modal' and assign values to all
+// possible actions
 fileInfo.addEventListener('click', (e) => {
   const folderId = e.target.dataset.folderid;
   // if folder is root folder, disable delete option
@@ -153,12 +159,17 @@ fileInfo.addEventListener('click', (e) => {
   uploadFileForm.action = `/upload/${folderId}`;
   deleteFolderForm.action = `/delete/folder/${folderId}?_method=DELETE`;
 
-  // might be unnecessary
-  newFolderModal.dataset.folderid = folderId;
-  deleteFolderModal.dataset.folderid = folderId;
-  renameFolderModal.dataset.folderid = folderId;
-  uploadFileModal.dataset.folderid = folderId;
+  // Show 'new modal' with folder CRUD options
   newModal.showModal();
+});
+
+// Add close button to all modals
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('close')) {
+    e.preventDefault(); // just in case
+    const dialog = e.target.closest('dialog');
+    if (dialog) dialog.close();
+  }
 });
 
 newFolder.addEventListener('click', () => {
@@ -175,5 +186,37 @@ uploadFile.addEventListener('click', () => {
   uploadFileModal.showModal();
 });
 
-// Optional: auto-select first folder on page load
+// Open the 'file modal' and assign values to
+// all possible actions
+tableBody.addEventListener('click', (e) => {
+  // check if the clicked element has the correct class
+  if (e.target.classList.contains('update-file')) {
+    const fileId = e.target.dataset.fileid;
+    const currentFileName = e.target.dataset.ogname;
+    // Prep delete file modal
+    fileDeleteWarning.textContent = `WARNING! You are about to delete the file "${currentFileName}". This cannot be undone.`;
+
+    // Prep rename file field modal
+    renameFileInput.value = currentFileName;
+
+    // Prep the action fields
+    renameFileForm.action = `/update/file/${fileId}`;
+    deleteFileForm.action = `/delete/file/${fileId}?_method=DELETE`;
+
+    // Show the modal with file CRUD actions
+    fileModal.showModal();
+  }
+});
+
+// Add event listeners for file control
+renameFile.addEventListener('click', () => {
+  fileModal.close();
+  renameFileModal.showModal();
+});
+deleteFile.addEventListener('click', () => {
+  fileModal.close();
+  deleteFileModal.showModal();
+});
+
+// Auto-select first folder on page load if a user is logged in
 if (folderName.length > 0) folderName[0].click();
