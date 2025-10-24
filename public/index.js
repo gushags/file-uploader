@@ -7,7 +7,7 @@ const fileInfo = document.querySelector('#file-info');
 const newModal = document.querySelector('#new-modal');
 const fileTableBody = document.querySelector('#file-table-body');
 
-// Modal elements
+// Modal folder elements
 const newFolder = document.querySelector('#new-folder');
 const deleteFolder = document.querySelector('#delete-folder');
 const renameFolder = document.querySelector('#rename-folder');
@@ -73,6 +73,7 @@ function renderFiles(files) {
       <td>${file.ownerName || ''}</td>
       <td>${new Date(file.updatedAt || file.createdAt).toLocaleString()}</td>
       <td>${file.size} bytes</td>
+      <td data-fileid='${file.id}' class='update-file'></td>
     `;
     fileTableBody.appendChild(row);
   });
@@ -117,6 +118,16 @@ folderName.forEach((folder) => {
     // Fetch and display files
     await loadFolderFiles(folderId);
   });
+});
+
+const tableBody = document.getElementById('file-table-body');
+tableBody.addEventListener('click', (e) => {
+  // check if the clicked element has the correct class
+  if (e.target.classList.contains('update-file')) {
+    console.log(e.target.dataset);
+    const fileId = e.target.dataset.fileid;
+    console.log('Clicked file ID:', fileId);
+  }
 });
 
 // need constant function to remove delete option with
