@@ -75,6 +75,7 @@ async function displayFilesFromFolderControl(req, res) {
       size: true,
       createdAt: true,
       updatedAt: true,
+      path: true,
       owner: { select: { username: true } },
     },
   });

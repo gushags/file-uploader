@@ -6,6 +6,7 @@ async function createFileControl(req, res) {
   const user = req.user;
   const { id } = req.params;
   const upload = req.file;
+  console.log(upload);
 
   await prisma.file.create({
     data: {

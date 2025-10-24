@@ -32,6 +32,7 @@ const deleteFileForm = document.querySelector('#delete-file-form');
 const renameFileForm = document.querySelector('#rename-file-form');
 const fileDeleteWarning = document.querySelector('#file-delete-warning');
 const renameFileInput = document.querySelector('#rename-file-input');
+const downloadFile = document.querySelector('#download-file');
 const close = document.querySelectorAll('.close');
 
 // Build a map of folderId -> { name, parentId } for breadcrumb traversal
@@ -86,7 +87,7 @@ function renderFiles(files) {
       <td>${file.size} bytes</td>
       <td data-fileid='${file.id}' data-ogname='${
       file.ogName
-    }' class='update-file'></td>
+    }' data-pathname='${file.path}' class='update-file'></td>
     `;
     fileTableBody.appendChild(row);
   });
@@ -193,11 +194,18 @@ tableBody.addEventListener('click', (e) => {
   if (e.target.classList.contains('update-file')) {
     const fileId = e.target.dataset.fileid;
     const currentFileName = e.target.dataset.ogname;
+    const filePath = e.target.dataset.pathname;
+    console.log('Path: ', filePath);
     // Prep delete file modal
     fileDeleteWarning.textContent = `WARNING! You are about to delete the file "${currentFileName}". This cannot be undone.`;
 
     // Prep rename file field modal
     renameFileInput.value = currentFileName;
+
+    // Prep download field
+    const publicUrl = filePath.replace(/^public\//, '');
+    downloadFile.href = '/' + publicUrl;
+    downloadFile.download = currentFileName;
 
     // Prep the action fields
     renameFileForm.action = `/update/file/${fileId}`;
