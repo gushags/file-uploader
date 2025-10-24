@@ -37,4 +37,18 @@ async function deleteFileControl(req, res) {
   res.redirect('/');
 }
 
-module.exports = { createFileControl, updateFileControl, deleteFileControl };
+async function downloadFileControl(req, res) {
+  const { id } = req.params;
+  const file = await prisma.file.findUnique({
+    where: { id: parseInt(id) },
+  });
+
+  res.download(file.path, file.ogName);
+}
+
+module.exports = {
+  createFileControl,
+  updateFileControl,
+  deleteFileControl,
+  downloadFileControl,
+};

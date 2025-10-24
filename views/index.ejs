@@ -93,7 +93,11 @@
     <dialog id="file-modal">
       <p id="rename-file">Rename file</p>
       <p id="delete-file">Delete file</p>
-      <a id="download-file" href="#" download>Download File</a>
+      <form id="download-file-form" method="GET" action="/download">
+        <button id="download-button" class="link-btn" type="submit">
+          Download
+        </button>
+      </form>
       <hr />
       <p class="close">Close</p>
     </dialog>

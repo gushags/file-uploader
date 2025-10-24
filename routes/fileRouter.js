@@ -5,11 +5,18 @@ const {
   createFileControl,
   updateFileControl,
   deleteFileControl,
+  downloadFileControl,
 } = require('../controllers/fileController');
 
 const fileRouter = Router();
 
 const upload = multer({ dest: './public/data/uploads/' });
+
+/**
+ * GET routes
+ */
+
+fileRouter.get('/download/:id', downloadFileControl);
 
 /**
  *  POST routes
