@@ -10,7 +10,9 @@ const {
 
 const fileRouter = Router();
 
-const upload = multer({ dest: './public/data/uploads/' });
+// const upload = multer({ dest: './public/data/uploads/' });
+const storage = multer.memoryStorage();
+const upload = multer({ storage: storage });
 
 /**
  * GET routes

@@ -215,8 +215,6 @@ tableBody.addEventListener('click', (e) => {
 });
 
 downloadBtn.addEventListener('click', () => {
-  const fileId = downloadBtn.dataset.fileid;
-  window.location.href = `/download/${fileId}`;
   fileModal.close();
 });
 
