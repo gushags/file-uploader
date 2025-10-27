@@ -82,12 +82,12 @@ function renderFiles(files) {
   files.forEach((file) => {
     const row = document.createElement('tr');
     row.innerHTML = `
-      <td>${file.ogName}</td>
+      <td>${file.filename}</td>
       <td>${file.ownerName || ''}</td>
       <td>${new Date(file.updatedAt || file.createdAt).toLocaleString()}</td>
       <td>${file.size} bytes</td>
-      <td data-fileid='${file.id}' data-ogname='${
-      file.ogName
+      <td data-fileid='${file.id}' data-filename='${
+      file.filename
     }' data-pathname='${file.path}' class='update-file'></td>
     `;
     fileTableBody.appendChild(row);
@@ -194,7 +194,7 @@ tableBody.addEventListener('click', (e) => {
   // check if the clicked element has the correct class
   if (e.target.classList.contains('update-file')) {
     const fileId = e.target.dataset.fileid;
-    const currentFileName = e.target.dataset.ogname;
+    const currentFileName = e.target.dataset.filename;
 
     // Prep delete file modal
     fileDeleteWarning.textContent = `WARNING! You are about to delete the file "${currentFileName}". This cannot be undone.`;

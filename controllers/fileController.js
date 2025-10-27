@@ -27,27 +27,23 @@ async function createFileControl(req, res) {
     const { data: file } = supabase.storage
       .from('odin-files') // supabase bucket
       .getPublicUrl(data.path);
+    await prisma.file.create({
+      data: {
+        path: file.publicUrl,
+        filename: uploadFile.originalname,
+        size: uploadFile.size,
+        folder: { connect: { id: parseInt(id) } },
+        owner: { connect: { id: user.id } },
+      },
+    });
+    res.redirect('/');
 
-    console.log(uploadFile);
-    res.status(200).json({ file: file.publicUrl });
+    // console.log(uploadFile);
+    // res.status(200).json({ file: file.publicUrl });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: error.message || error });
   }
-
-  // need to change schema so there is only one filename, I think. Probably
-  // ogName so it doesn't change lots of other stuff
-  // await prisma.file.create({
-  //   data: {
-  //     path: upload.path,
-  //     ogName: upload.originalname,
-  //     filename: upload.originalname,
-  //     size: upload.size,
-  //     folder: { connect: { id: parseInt(id) } },
-  //     owner: { connect: { id: user.id } },
-  //   },
-  // });
-  // res.redirect('/');
 }
 
 async function updateFileControl(req, res) {
@@ -55,7 +51,7 @@ async function updateFileControl(req, res) {
   const { id } = req.params;
   await prisma.file.update({
     where: { id: parseInt(id) },
-    data: { ogName: fileName },
+    data: { filename: fileName },
   });
   res.redirect('/');
 }
@@ -67,12 +63,25 @@ async function deleteFileControl(req, res) {
 }
 
 async function downloadFileControl(req, res) {
-  const { id } = req.params;
-  const file = await prisma.file.findUnique({
-    where: { id: parseInt(id) },
-  });
+  try {
+    const { id } = req.params;
+    const file = await prisma.file.findUnique({
+      where: { id: parseInt(id) },
+    });
 
-  res.download(file.path, file.ogName);
+    // Generate a signed download URL (expires in 60s)
+    const { data, error } = await supabase.storage
+      .from('odin-files')
+      .createSignedUrl(file.filename, 60);
+
+    if (error) throw error;
+
+    // Redirect user to the temporary signed URL
+    res.redirect(data.signedUrl);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: error.message });
+  }
 }
 
 module.exports = {

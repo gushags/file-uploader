@@ -42,7 +42,6 @@ model Folder {
 model File {
   id          Int       @id @default(autoincrement())
   filename    String    @db.VarChar(255)
-  ogName      String    @db.VarChar(255)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   path        String    @db.VarChar(255)
